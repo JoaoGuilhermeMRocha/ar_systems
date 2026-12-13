@@ -5,149 +5,304 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A.R Systems · sistemas para pequenos negócios</title>
   <meta name="description" content="Sistema de agendamento, emissor de fluxograma, automações e landing pages para pequenos negócios. Feitos pelo João Guilherme, em Arapoti, PR.">
-  <meta name="theme-color" content="#f1eff4">
+  <meta name="theme-color" content="#130b20">
   <meta property="og:title" content="A.R Systems · sistemas para pequenos negócios">
   <meta property="og:description" content="Sistema de agendamento, emissor de fluxograma, automações e landing pages para pequenos negócios.">
   <meta property="og:image" content="imagens/painel-agenda.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
-  <script>
-    // Liga o modo de janelas. Se o site.js não confirmar em 3 s (falhou ou não carregou), volta para tudo aberto.
-    document.documentElement.classList.add("js", "sem-transicao");
-    setTimeout(function () { if (!document.documentElement.classList.contains("janelas-ok")) document.documentElement.classList.remove("js", "sem-transicao"); }, 3000);
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
   <script src="config.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="pular" href="#palco">Pular para o conteúdo</a>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Ícones (Simple Icons, CC0) -->
+  <!-- Ícones: marcas da Simple Icons (CC0); os de traço seguem o desenho da Lucide (ISC) -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></g></symbol>
+    <symbol id="i-fluxo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></g></symbol>
+    <symbol id="i-site" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></g></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></g></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></g></symbol>
+    <symbol id="i-fora" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></g></symbol>
   </svg>
 
-  <header class="topo">
-    <a class="topo__marca" href="#" aria-label="A.R Systems, início">
-      <!-- PREENCHER: logo de verdade (troque o bloco por <img src="imagens/logo.svg" alt="">) -->
-      <span class="topo__logo" aria-hidden="true">AR</span>
-      <span class="topo__nome">A.R Systems</span>
-    </a>
-    <nav class="topo__contato" aria-label="Contato">
-      <!-- PREENCHER: WhatsApp e Instagram reais (também no config.js) -->
-      <a class="topo__icone" data-link="instagram" href="https://instagram.com/arsystems" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
-      <a class="topo__icone" data-link="github" href="https://github.com/JoaoGuilhermeMRocha" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-      <a class="topo__cta" data-link="whatsapp" href="https://wa.me/5543900000000"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Entre em contato<span class="so-leitor"> pelo WhatsApp</span></a>
-    </nav>
-  </header>
-
-  <!-- Janelas: a escolhida desliza e abre; as outras ficam como faixas com o nome.
-       Dois níveis: "Quem somos" | "Nossos serviços", e dentro de serviços as quatro. -->
-  <main class="palco" id="palco" data-janelas>
-    <section class="janela janela--sobre" data-janela="sobre">
-      <h2 class="janela__cabeca">
-        <button class="janela__aba" type="button" aria-expanded="true" aria-controls="conteudo-sobre">
-          <span class="janela__rotulo">Quem somos</span><span class="janela__seta" aria-hidden="true"></span>
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="cabecalho" data-cabecalho>
+    <div class="largura cabecalho__dentro">
+      <a class="marca" href="#topo" aria-label="A.R Systems, início">
+        <!-- PREENCHER: logo de verdade (troque o bloco por <img src="imagens/logo.svg" alt="">) -->
+        <span class="marca__logo" aria-hidden="true">AR</span>
+        <span class="marca__nome">A.R Systems</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="cabecalho__acoes">
+        <a class="botao botao--destaque botao--pequeno cabecalho__cta" data-link="whatsapp" href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-menu-botao>
+          <svg class="menu-botao__abrir" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="menu-botao__fechar" aria-hidden="true"><use href="#i-fechar"/></svg>
         </button>
-      </h2>
-      <div class="janela__conteudo" id="conteudo-sobre"><div class="janela__miolo"><div class="janela__dentro sobre">
-        <!-- PREENCHER: sua foto (troque o bloco por <img src="imagens/joao.jpg" alt="Foto do João Guilherme">) -->
-        <div class="sobre__foto entra" aria-hidden="true">JG</div>
-        <div class="sobre__texto">
-          <p class="sobre__nome entra">João Guilherme</p>
-          <!-- RASCUNHO: confira os dois parágrafos -->
-          <p class="entra">Sou de Arapoti, no Paraná. Eu mesmo faço cada sistema e cuido dele depois que entra no ar: se der problema, quem resolve sou eu.</p>
-          <p class="entra">A A.R Systems faz sistemas simples para pequenos negócios. Tudo funciona no celular, sem precisar entender de computador. O orçamento sai por escrito, depois de uma conversa no WhatsApp.</p>
-          <p class="sobre__rodape entra">© <span data-ano>2026</span> A.R Systems</p>
+      </div>
+    </div>
+  </header>
+  <div class="menu" id="menu" data-menu>
+    <a href="#servicos">Serviços</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#contato">Contato</a>
+    <a class="botao botao--destaque" data-link="whatsapp" href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a>
+  </div>
+
+  <main id="conteudo">
+    <!-- ===================== ABERTURA ===================== -->
+    <section class="abertura etapa" id="topo" aria-labelledby="abertura-titulo">
+      <div class="abertura__brilho" aria-hidden="true"></div>
+      <div class="largura abertura__dentro">
+        <div>
+          <p class="rotulo rv"><b>A.R Systems</b></p>
+          <!-- RASCUNHO: confira a frase e a linha de baixo -->
+          <h1 class="titulo-grande rv" id="abertura-titulo" style="--d:.08s">Menos caderno, menos planilha, <span class="cor">mais tempo</span> para o seu negócio.</h1>
+          <p class="lead rv" style="--d:.16s">Agenda online, fluxogramas, automações e sites, feitos por quem conversa direto com você e continua cuidando depois que tudo entra no ar.</p>
+          <div class="rv" style="--d:.24s">
+            <a class="botao botao--destaque" data-link="whatsapp" data-cta-grande href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero conversar no WhatsApp</a>
+          </div>
+          <p class="abertura__confianca rv" style="--d:.3s"><svg aria-hidden="true"><use href="#i-escudo"/></svg>Proposta por escrito, depois de entender o seu negócio.</p>
         </div>
-      </div></div></div>
+
+        <!-- Cena animada, em ciclo: os mesmos 4 passos do "O que eu faço". A conversa no celular,
+             a proposta, a agenda sendo montada no navegador e o sistema no ar, recebendo um horário.
+             Mudou o texto de um passo lá embaixo? Mude na etiqueta daqui também. -->
+        <div class="cena rv" style="--d:.2s" aria-hidden="true">
+          <div class="navegador">
+            <div class="navegador__barra"><i></i><i></i><i></i><span class="navegador__endereco">seunegocio.arsystems.com.br</span></div>
+            <div class="navegador__corpo">
+              <div class="navegador__lado">
+                <span class="marca__logo marca__logo--mini">AR</span>
+                <i class="fio"></i><i class="fio fio--m"></i><i class="fio fio--p"></i><i class="fio fio--m"></i>
+              </div>
+              <div class="semana">
+                <p class="semana__titulo">Agenda da semana</p>
+                <div class="semana__dias">
+                  <div class="dia"><b>Seg</b><i class="ev" style="--t:2;--n:0"></i><i class="ev ev--b" style="--t:1;--n:1"></i><i class="ev" style="--t:2;--n:2"></i></div>
+                  <div class="dia"><b>Ter</b><i class="ev ev--b" style="--t:1;--n:3"></i><i class="ev" style="--t:3;--n:4"></i></div>
+                  <div class="dia"><b>Qua</b><i class="ev" style="--t:1;--n:5"></i><i class="ev" style="--t:1;--n:6"></i><i class="ev ev--b" style="--t:2;--n:7"></i></div>
+                  <div class="dia"><b>Qui</b><i class="ev" style="--t:2;--n:8"></i><i class="ev ev--novo" style="--t:2;--n:9"></i><i class="ev ev--b" style="--t:1;--n:9"></i></div>
+                  <div class="dia"><b>Sex</b><i class="ev ev--b" style="--t:2;--n:10"></i><i class="ev" style="--t:1;--n:11"></i><i class="ev" style="--t:2;--n:12"></i></div>
+                </div>
+                <div class="semana__pe">
+                  <span class="andamento">Andamento<i></i></span>
+                  <span class="noar">No ar</span>
+                </div>
+              </div>
+              <div class="proposta">
+                <span class="folha__titulo">Proposta</span>
+                <span class="item">Agenda online</span><span class="item">Painel da semana</span><span class="item">Prazo combinado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="celular">
+            <div class="celular__tela">
+              <span class="celular__topo"><i>JG</i>João</span>
+              <span class="conversa">
+                <span class="fala fala--cliente">Oi, João! Quero uma agenda online para a barbearia.</span>
+                <span class="fala">Bora! Como você marca os horários hoje?</span>
+                <span class="fala fala--cliente">Tudo no caderno.</span>
+                <span class="fala fala--cliente">Vi a proposta. Fechado!</span>
+                <span class="fala">Pronto, já está no ar!</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="etiqueta" style="--p:0"><b>1</b><span><strong>Conversa</strong>Você me conta como o negócio funciona.</span></div>
+          <div class="etiqueta" style="--p:1"><b>2</b><span><strong>Proposta</strong>Por escrito, com prazo e valor.</span></div>
+          <div class="etiqueta" style="--p:2"><b>3</b><span><strong>Construção</strong>Eu faço e te mostro o andamento.</span></div>
+          <div class="etiqueta" style="--p:3"><b>4</b><span><strong>No ar</strong>E eu continuo cuidando depois.</span></div>
+        </div>
+      </div>
     </section>
 
-    <section class="janela janela--grupo" data-janela="servicos">
-      <h2 class="janela__cabeca">
-        <button class="janela__aba" type="button" aria-expanded="true" aria-controls="conteudo-servicos">
-          <span class="janela__rotulo">Nossos serviços</span><span class="janela__seta" aria-hidden="true"></span>
-        </button>
-      </h2>
-      <div class="janela__conteudo" id="conteudo-servicos"><div class="janela__miolo"><div class="janela__dentro grupo">
+    <!-- ===================== O QUE EU FAÇO (problema, solução e como funciona num bloco só) ===================== -->
+    <section class="secao secao--roxa etapa" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="largura">
+        <div class="caixa">
+        <p class="rotulo rv">O que eu faço</p>
+        <h2 class="titulo rv" id="servicos-titulo" style="--d:.06s">Você cuida do negócio.<br> <span class="cor">O sistema cuida da rotina.</span></h2>
+        <p class="lead rv" style="--d:.12s">Agenda no caderno, processo que só existe na cabeça de alguém, planilha que ninguém lembra de atualizar. Dá para resolver com um sistema do tamanho do seu negócio.</p>
+        <ol class="passos rv">
+          <!-- Cada passo tem um desenho em HTML (só enfeite: o texto já diz tudo) -->
+          <li>
+            <div class="passo__topo"><b>1</b><span class="passo__texto"><strong>Conversa</strong> Você me conta como o negócio funciona.</span></div>
+            <div class="passo__figura fig-conversa" aria-hidden="true">
+              <span class="balao">Oi, João! Quero uma agenda online para a barbearia.</span>
+              <span class="balao balao--eu">Bora! Como você marca os horários hoje?</span>
+            </div>
+          </li>
+          <li>
+            <div class="passo__topo"><b>2</b><span class="passo__texto"><strong>Proposta</strong> Por escrito, com prazo e valor do seu caso.</span></div>
+            <div class="passo__figura fig-proposta" aria-hidden="true">
+              <span class="folha"><span class="folha__titulo">Proposta</span><span class="item">Agenda online</span><span class="item">Painel da semana</span><span class="item">Prazo combinado</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="passo__topo"><b>3</b><span class="passo__texto"><strong>Construção</strong> Eu faço e te mostro o andamento.</span></div>
+            <div class="passo__figura fig-construcao" aria-hidden="true">
+              <span class="obra"><span class="obra__barra"><i></i><i></i><i></i></span><span class="obra__item">Tela de agendamento</span><span class="obra__item">Painel do dono</span><span class="obra__andamento"><span>Andamento</span><span>70%</span><i></i></span></span>
+            </div>
+          </li>
+          <li>
+            <div class="passo__topo"><b>4</b><span class="passo__texto"><strong>No ar</strong> E eu continuo cuidando depois.</span></div>
+            <div class="passo__figura fig-noar" aria-hidden="true">
+              <span class="status"><span class="status__endereco">seunegocio.arsystems.com.br</span><span class="item item--ar">No ar</span><span class="item">Backup de hoje feito</span><span class="item">Ajuste pedido: pronto</span></span>
+            </div>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
 
-        <section class="janela" data-janela="agendamento">
-          <h3 class="janela__cabeca">
-            <button class="janela__aba" type="button" aria-expanded="true" aria-controls="conteudo-agendamento">
-              <span class="janela__rotulo">Sistema de agendamento</span><span class="janela__seta" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="janela__conteudo" id="conteudo-agendamento"><div class="janela__miolo"><div class="janela__dentro servico">
-            <p class="servico__titulo entra" aria-hidden="true">Sistema de agendamento</p>
-            <p class="servico__linha entra">O cliente marca o horário pelo celular e você vê a semana inteira no painel. A Santiago Barbearia, em Arapoti, já agenda assim.</p>
-            <a class="servico__link entra" href="https://santiago.arsystems.com.br/agendar" target="_blank" rel="noopener">Ver a agenda da Santiago<span aria-hidden="true">&nbsp;↗</span></a>
-            <ul class="vitrine vitrine--agenda">
-              <li class="entra"><a class="quadro quadro--passeia" href="imagens/painel-agenda.jpg" data-ampliar><img src="imagens/painel-agenda.jpg" width="1800" height="938" alt="Painel da Santiago Barbearia no computador: a semana em colunas, com os atendimentos de cada barbeiro (nomes de exemplo)."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/agendar-capa.jpg" data-ampliar><img src="imagens/agendar-capa.jpg" width="780" height="1533" loading="lazy" alt="Tela de agendamento da Santiago no celular, com o logo da barbearia e o botão Escolher meu horário."></a></li>
-            </ul>
-          </div></div></div>
-        </section>
+    <!-- ===================== PROJETOS =====================
+         Janelas: faixas com o nome, a escolhida desliza e abre. Sem JavaScript fica
+         data-modo="lista" (tudo aberto, um embaixo do outro); o site.js troca para "janelas". -->
+    <section class="secao secao--clara etapa etapa--projetos" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="largura">
+        <p class="rotulo rv">Projetos</p>
+        <h2 class="titulo rv" id="projetos-titulo" style="--d:.06s">Sistemas que já estão rodando.</h2>
 
-        <section class="janela" data-janela="fluxograma">
-          <h3 class="janela__cabeca">
-            <button class="janela__aba" type="button" aria-expanded="true" aria-controls="conteudo-fluxograma">
-              <span class="janela__rotulo">Emissor de fluxograma</span><span class="janela__seta" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="janela__conteudo" id="conteudo-fluxograma"><div class="janela__miolo"><div class="janela__dentro servico">
-            <p class="servico__titulo entra" aria-hidden="true">Emissor de fluxograma</p>
-            <p class="servico__linha entra">Você descreve o processo em etapas e o sistema desenha o fluxograma, monta a matriz de responsáveis e aponta onde o fluxo trava.</p>
-            <ul class="vitrine vitrine--fluxo">
-              <li class="entra"><a class="quadro" href="imagens/fluxograma-tela.jpg" data-ampliar><img src="imagens/fluxograma-tela.jpg" width="1800" height="1125" loading="lazy" alt="O emissor com o processo de exemplo Aprovação de Solicitação: o fluxograma em raias em cima e a lista de etapas embaixo."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/fluxograma-raci.jpg" data-ampliar><img src="imagens/fluxograma-raci.jpg" width="472" height="799" loading="lazy" alt="Matriz RACI do processo: quem executa, quem aprova, quem é consultado e quem é informado em cada etapa."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/fluxograma-analises.jpg" data-ampliar><img src="imagens/fluxograma-analises.jpg" width="472" height="799" loading="lazy" alt="Análises do processo: complexidade, número de etapas e decisões, trocas entre áreas e recomendações."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/fluxograma-problemas.jpg" data-ampliar><img src="imagens/fluxograma-problemas.jpg" width="472" height="799" loading="lazy" alt="Lista de problemas encontrados no processo, como etapas sem aprovador definido na RACI."></a></li>
-            </ul>
-            <p class="servico__nota entra">Prints com o processo de exemplo que vem no sistema.</p>
-          </div></div></div>
-        </section>
+        <div class="projetos" data-projetos data-modo="lista">
 
-        <section class="janela" data-janela="automacoes">
-          <h3 class="janela__cabeca">
-            <button class="janela__aba" type="button" aria-expanded="true" aria-controls="conteudo-automacoes">
-              <span class="janela__rotulo">Automações</span><span class="janela__seta" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="janela__conteudo" id="conteudo-automacoes"><div class="janela__miolo"><div class="janela__dentro servico servico--texto">
-            <p class="servico__titulo entra" aria-hidden="true">Automações</p>
-            <p class="servico__frase entra">O computador faz o trabalho repetido: planilhas, relatórios e avisos saem sozinhos, e um painel mostra se tudo rodou.</p>
-            <a class="servico__link entra" data-link="whatsapp" href="https://wa.me/5543900000000">Me conta o que se repete aí</a>
-            <!-- PREENCHER: prints de automações (só de projeto que possa ser mostrado) -->
-          </div></div></div>
-        </section>
+          <div class="projetos__lista">
+            <article class="proj" data-proj="agendamento">
+              <h3 class="proj__cabeca"><button class="proj__aba" type="button" aria-expanded="true" aria-controls="proj-agendamento"><span class="proj__icone"><svg aria-hidden="true"><use href="#i-agenda"/></svg></span><span class="proj__nome">Sistema de agendamento</span></button></h3>
+              <div class="proj__corpo" id="proj-agendamento"><div class="proj__miolo">
+                <p class="proj__titulo" aria-hidden="true">Sistema de agendamento</p>
+                <p class="proj__linha">O cliente marca o horário pelo celular e você vê a semana inteira no painel. A Santiago Barbearia, em Arapoti, já agenda assim.</p>
+                <a class="proj__link" href="https://santiago.arsystems.com.br/agendar" target="_blank" rel="noopener">Ver a agenda da Santiago<svg aria-hidden="true"><use href="#i-fora"/></svg></a>
+                <ul class="vitrine vitrine--agenda">
+                  <li><a class="quadro" href="imagens/painel-agenda.jpg" data-ampliar><img src="imagens/painel-agenda.jpg" width="1800" height="938" loading="lazy" alt="Painel da Santiago Barbearia no computador: a semana em colunas, com os atendimentos de cada barbeiro (nomes de exemplo)."></a></li>
+                  <li><a class="quadro" href="imagens/agendar-capa.jpg" data-ampliar><img src="imagens/agendar-capa.jpg" width="780" height="1533" loading="lazy" alt="Tela de agendamento da Santiago no celular, com o logo da barbearia e o botão Escolher meu horário."></a></li>
+                </ul>
+                <p class="proj__nota">Painel com nomes de exemplo.</p>
+                <a class="botao botao--roxo proj__cta" data-link="whatsapp" data-cta-grande data-msg="Oi, João! Vi o site da A.R Systems e quero um sistema de agendamento para o meu negócio." href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero uma agenda assim</a>
+              </div></div>
+            </article>
 
-        <section class="janela" data-janela="sites">
-          <h3 class="janela__cabeca">
-            <button class="janela__aba" type="button" aria-expanded="true" aria-controls="conteudo-sites">
-              <span class="janela__rotulo">Landing pages</span><span class="janela__seta" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="janela__conteudo" id="conteudo-sites"><div class="janela__miolo"><div class="janela__dentro servico">
-            <p class="servico__titulo entra" aria-hidden="true">Landing pages</p>
-            <p class="servico__linha entra">Uma página para o seu negócio aparecer no Google e no Instagram, com o WhatsApp a um toque. A cor e os links mudam de um cliente para outro.</p>
-            <ul class="vitrine vitrine--sites">
-              <li class="entra"><a class="quadro" href="imagens/links-midnight.jpg" data-ampliar><img src="imagens/links-midnight.jpg" width="780" height="1560" loading="lazy" alt="Página de links no celular, tema escuro roxo: foto, nome, quatro botões e as redes sociais."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/links-light.jpg" data-ampliar><img src="imagens/links-light.jpg" width="780" height="1560" loading="lazy" alt="A mesma página de links no tema claro."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/links-sunset.jpg" data-ampliar><img src="imagens/links-sunset.jpg" width="780" height="1560" loading="lazy" alt="A mesma página de links no tema rosa."></a></li>
-              <li class="entra"><a class="quadro" href="imagens/links-forest.jpg" data-ampliar><img src="imagens/links-forest.jpg" width="780" height="1560" loading="lazy" alt="A mesma página de links no tema verde."></a></li>
-            </ul>
-            <p class="servico__nota entra">Modelo com uma cliente fictícia, a Maria Souza.</p>
-          </div></div></div>
-        </section>
+            <article class="proj" data-proj="fluxograma">
+              <h3 class="proj__cabeca"><button class="proj__aba" type="button" aria-expanded="true" aria-controls="proj-fluxograma"><span class="proj__icone"><svg aria-hidden="true"><use href="#i-fluxo"/></svg></span><span class="proj__nome">Emissor de fluxograma</span></button></h3>
+              <div class="proj__corpo" id="proj-fluxograma"><div class="proj__miolo">
+                <p class="proj__titulo" aria-hidden="true">Emissor de fluxograma</p>
+                <p class="proj__linha">Você descreve o processo em etapas e o sistema desenha o fluxograma, monta a matriz de responsáveis e aponta onde o fluxo trava.</p>
+                <ul class="vitrine vitrine--fluxo">
+                  <li><a class="quadro" href="imagens/fluxograma-tela.jpg" data-ampliar><img src="imagens/fluxograma-tela.jpg" width="1800" height="1125" loading="lazy" alt="O emissor com o processo de exemplo Aprovação de Solicitação: o fluxograma em raias em cima e a lista de etapas embaixo."></a></li>
+                  <li><a class="quadro" href="imagens/fluxograma-raci.jpg" data-ampliar><img src="imagens/fluxograma-raci.jpg" width="472" height="799" loading="lazy" alt="Matriz RACI do processo: quem executa, quem aprova, quem é consultado e quem é informado em cada etapa."></a></li>
+                  <li><a class="quadro" href="imagens/fluxograma-analises.jpg" data-ampliar><img src="imagens/fluxograma-analises.jpg" width="472" height="799" loading="lazy" alt="Análises do processo: complexidade, número de etapas e decisões, trocas entre áreas e recomendações."></a></li>
+                  <li><a class="quadro" href="imagens/fluxograma-problemas.jpg" data-ampliar><img src="imagens/fluxograma-problemas.jpg" width="472" height="799" loading="lazy" alt="Lista de problemas encontrados no processo, como etapas sem aprovador definido na RACI."></a></li>
+                </ul>
+                <p class="proj__nota">Prints com o processo de exemplo que vem no sistema.</p>
+                <a class="botao botao--roxo proj__cta" data-link="whatsapp" data-cta-grande data-msg="Oi, João! Vi o site da A.R Systems e quero saber do emissor de fluxograma." href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero mapear meus processos</a>
+              </div></div>
+            </article>
 
-      </div></div></div>
+            <article class="proj" data-proj="automacoes">
+              <h3 class="proj__cabeca"><button class="proj__aba" type="button" aria-expanded="true" aria-controls="proj-automacoes"><span class="proj__icone"><svg aria-hidden="true"><use href="#i-raio"/></svg></span><span class="proj__nome">Automações</span></button></h3>
+              <div class="proj__corpo" id="proj-automacoes"><div class="proj__miolo">
+                <p class="proj__titulo" aria-hidden="true">Automações</p>
+                <p class="proj__frase">O computador faz o trabalho repetido: planilhas, relatórios e avisos saem sozinhos, e um painel mostra se tudo rodou.</p>
+                <!-- PREENCHER: prints de automações (só de projeto que possa ser mostrado) -->
+                <a class="botao botao--roxo proj__cta" data-link="whatsapp" data-cta-grande data-msg="Oi, João! Vi o site da A.R Systems e tenho um trabalho repetido que queria automatizar." href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Me conta o que se repete aí</a>
+              </div></div>
+            </article>
+
+            <article class="proj" data-proj="sites">
+              <h3 class="proj__cabeca"><button class="proj__aba" type="button" aria-expanded="true" aria-controls="proj-sites"><span class="proj__icone"><svg aria-hidden="true"><use href="#i-site"/></svg></span><span class="proj__nome">Landing pages</span></button></h3>
+              <div class="proj__corpo" id="proj-sites"><div class="proj__miolo">
+                <p class="proj__titulo" aria-hidden="true">Landing pages</p>
+                <p class="proj__linha">Uma página para o seu negócio aparecer no Google e no Instagram, com o WhatsApp a um toque. A cor e os links mudam de um cliente para outro.</p>
+                <ul class="vitrine vitrine--sites">
+                  <li><a class="quadro" href="imagens/landing-imperial.jpg" data-ampliar><img src="imagens/landing-imperial.jpg" width="1800" height="1000" loading="lazy" alt="Landing page da Marmoraria Imperial no computador: abertura escura com a frase principal, o botão de orçamento e as chapas de pedra."></a></li>
+                  <li><a class="quadro" href="imagens/links-midnight.jpg" data-ampliar><img src="imagens/links-midnight.jpg" width="780" height="1560" loading="lazy" alt="Página de links no celular, tema escuro roxo: foto, nome, quatro botões e as redes sociais."></a></li>
+                </ul>
+                <p class="proj__nota">Modelos de exemplo.</p>
+                <a class="botao botao--roxo proj__cta" data-link="whatsapp" data-cta-grande data-msg="Oi, João! Vi o site da A.R Systems e quero uma página para o meu negócio." href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero uma página assim</a>
+              </div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VAMOS CONVERSAR ===================== -->
+    <section class="contato etapa" id="contato" aria-labelledby="contato-titulo">
+      <div class="largura">
+        <p class="rotulo rv"><b>Vamos conversar</b></p>
+        <h2 class="titulo rv" id="contato-titulo" style="--d:.06s">Me conta como funciona o seu negócio.</h2>
+        <p class="lead rv" style="--d:.12s">Eu entendo o que você precisa, calculo o tempo de trabalho e te passo uma proposta concreta, por escrito.</p>
+        <div class="contato__acoes rv" style="--d:.18s">
+          <a class="botao botao--destaque" data-link="whatsapp" data-cta-grande href="https://wa.me/5543900000000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a>
+          <a class="contato__insta" data-link="instagram" href="https://instagram.com/arsystems" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>ou no Instagram</a>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="largura">
+      <div class="rodape__grade">
+        <div>
+          <a class="marca" href="#topo" aria-label="A.R Systems, início">
+            <span class="marca__logo" aria-hidden="true">AR</span>
+            <span class="marca__nome">A.R Systems</span>
+          </a>
+          <div class="rodape__sobre">
+            <!-- PREENCHER: sua foto (troque o bloco por <img src="imagens/joao.jpg" alt="Foto do João Guilherme">) -->
+            <span class="rodape__foto" aria-hidden="true">JG</span>
+            <!-- RASCUNHO: confira o texto -->
+            <p><strong>Quem faz:</strong> sou o João Guilherme, de Arapoti (PR). Eu mesmo faço cada sistema e cuido dele depois que entra no ar. Se der problema, quem resolve sou eu.</p>
+          </div>
+          <div class="redes">
+            <a data-link="instagram" href="https://instagram.com/arsystems" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a data-link="github" href="https://github.com/JoaoGuilhermeMRocha" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Serviços</h2>
+          <ul>
+            <li><a href="#projetos" data-abrir="agendamento">Sistema de agendamento</a></li>
+            <li><a href="#projetos" data-abrir="fluxograma">Emissor de fluxograma</a></li>
+            <li><a href="#projetos" data-abrir="automacoes">Automações</a></li>
+            <li><a href="#projetos" data-abrir="sites">Landing pages</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Contato</h2>
+          <ul>
+            <li><a data-link="whatsapp" href="https://wa.me/5543900000000" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a data-link="instagram" href="https://instagram.com/arsystems" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__fim">
+        <span>© <span data-ano>2026</span> A.R Systems</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante (só no celular; some quando já tem um botão grande na tela) -->
+  <a class="wa-flutuante" data-link="whatsapp" data-wa-flutuante href="https://wa.me/5543900000000" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
   <!-- Print ampliado (só com JavaScript; sem ele, o link abre a imagem) -->
   <dialog class="zoom" data-zoom aria-label="Print ampliado">
@@ -155,5 +310,6 @@
     <img class="zoom__img" alt="">
     <p class="zoom__legenda"></p>
   </dialog>
+
 </body>
 </html>

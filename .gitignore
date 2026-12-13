@@ -1,1 +1,27 @@
+# Segredos
+.env
+.env.*
+!.env.exemplo
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.directory
+*~
+*.swp
+.vscode/
+.idea/
+
+# Claude Code (anotações e ajustes só desta máquina)
+CLAUDE.md
+.claude/
+.claude.md
+
+# Sobras de ferramentas e testes
 .taste-skill/
+.impeccable/
+.playwright-mcp/
+node_modules/
+__pycache__/
+*.log
+*.tmp
